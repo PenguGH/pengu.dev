@@ -1,0 +1,87 @@
+import { useMemo, useState } from 'react'
+import { ArrowDown, ArrowDownRight, ArrowUpRight, Github, Linkedin, Mail, Menu, X, Code2, Gamepad2, Cloud, Layers3, Sparkles, ExternalLink, Snowflake, Terminal, BriefcaseBusiness, GraduationCap, Heart, MapPin } from 'lucide-react'
+
+type Project = { title: string; category: string; year: string; summary: string; role: string; stack: string[]; details: string[]; github?: string; demo?: string; accent: string; icon: string }
+
+const projects: Project[] = [
+  { title: 'Rusty Hope', category: 'Game Dev', year: '2024', summary: 'A 2D retro action-platformer with narrative-driven levels, challenging encounters, and boss fights.', role: 'Tech Lead · Project Manager · Level Designer', stack: ['Unity', 'C#', 'Game Design'], details: ['Led a 4-person development team through planning and coordination.', 'Designed 2 of the game’s 5 levels, shaping platform layouts and player progression.', 'Collaborated on gameplay testing and iteration.'], github: 'https://github.com/PenguGH/Rusty-Hope', accent: 'violet', icon: 'game' },
+  { title: 'CareerHelper AI', category: 'Web', year: '2026', summary: 'An AI-powered career assistant that helps people create resumes and explore career directions.', role: 'Project Manager · UI/UX Designer', stack: ['Next.js', 'React', 'TypeScript', 'Supabase'], details: ['Led a 4-person team in a 24-hour hackathon and coordinated tasks, GitHub issues, meetings, and deadlines.', 'Created Figma wireframes, mockups, and UI designs for resume and career-guidance workflows.', 'Helped deliver a working application demo and final presentation.'], github: 'https://github.com/MichelleReyes04/BroncoHacks2026-CareerHelper', demo: 'https://careerhelper-sooty.vercel.app/', accent: 'cyan', icon: 'spark' },
+  { title: 'FocusTime', category: 'Mobile', year: '2024', summary: 'A personal productivity app combining habit tracking, to-dos, and a Pomodoro focus timer.', role: 'Solo Designer & Developer', stack: ['Flutter', 'Dart', 'SharedPreferences'], details: ['Built a mobile app with customizable daily and weekly habits.', 'Implemented to-do CRUD and Pomodoro work / break sessions.', 'Published on Google Play; reached 10+ downloads.'], accent: 'mint', icon: 'mobile' },
+  { title: 'Along The Way', category: 'Web', year: '2024', summary: 'A team-built restaurant discovery and route-planning web application.', role: 'Full-Stack Contributor · Team of 4', stack: ['React', 'Firebase Auth', 'Material Tailwind'], details: ['Built login and signup interfaces, login-success animation, navigation actions, and star-rating UI.', 'Implemented Firebase authentication flows for password changes, verification emails, and account deletion.', 'Contributed QA and testing in an Agile sprint workflow.'], accent: 'orange', icon: 'map' },
+  { title: 'Artistic Alley', category: 'Web', year: '2024', summary: 'A collaborative creative platform with media sharing and a community chat experience.', role: 'Frontend Contributor · Team of 5', stack: ['Next.js', 'React', 'TypeScript', 'Firebase', 'Cloudinary'], details: ['Integrated Cloudinary image and GIF uploads.', 'Built a responsive chat interface from Figma designs.', 'Contributed UI refactoring and responsive navigation.'], accent: 'pink', icon: 'layers' },
+  { title: 'BoardGameTracker', category: 'Cloud', year: '2024', summary: 'A full-stack board game tracking experience built with AWS services and GraphQL.', role: 'Full-Stack Developer', stack: ['React', 'AWS Amplify', 'GraphQL', 'S3', 'Cognito'], details: ['Built a React application integrated with AWS-backed services.', 'Worked with GraphQL data operations and dynamic item / price calculations.', 'Used cloud storage and authentication services as part of the application.'], accent: 'blue', icon: 'cloud' },
+  { title: 'CoreSelect', category: 'Hackathon', year: '2025', summary: 'An AI-assisted PC parts picker concept created during BroncoHacks.', role: 'Product Ideation · QA Contributor', stack: ['OpenAI API', 'Product Design', 'Team Collaboration'], details: ['Contributed product ideas, user-flow feedback, QA, and team support during a 24-hour hackathon.', 'The team placed 18th out of 61 participating teams.'], accent: 'gold', icon: 'spark' },
+]
+
+const skillGroups = [
+  { title: 'Languages', icon: Code2, skills: ['TypeScript', 'JavaScript', 'Java', 'Python', 'Dart', 'SQL', 'C', 'C#'] },
+  { title: 'Frontend & Mobile', icon: Layers3, skills: ['React', 'Next.js', 'Node.js', 'Tailwind CSS', 'Flutter', 'HTML', 'CSS'] },
+  { title: 'Cloud & Backend', icon: Cloud, skills: ['AWS · EC2 / S3 / RDS / Lambda', 'Firebase', 'Supabase', 'GraphQL', 'GCP', 'Azure'] },
+  { title: 'Tools & Creative', icon: Gamepad2, skills: ['Git & GitHub', 'CI/CD', 'Unity', 'Figma', 'Vite', 'NPM', 'Cloudinary'] },
+]
+
+const filters = ['All', 'Web', 'Mobile', 'Game Dev', 'Cloud', 'Hackathon']
+
+function ProjectIcon({ type }: { type: string }) {
+  if (type === 'game') return <Gamepad2 size={22} />
+  if (type === 'cloud') return <Cloud size={22} />
+  if (type === 'layers') return <Layers3 size={22} />
+  if (type === 'map') return <MapPin size={22} />
+  if (type === 'mobile') return <Terminal size={22} />
+  return <Sparkles size={22} />
+}
+
+export default function App() {
+  const [filter, setFilter] = useState('All')
+  const [active, setActive] = useState<Project | null>(null)
+  const [menuOpen, setMenuOpen] = useState(false)
+  const visibleProjects = useMemo(() => filter === 'All' ? projects : projects.filter(p => p.category === filter), [filter])
+  const closeMenu = () => setMenuOpen(false)
+
+  return <div className="site-shell">
+    <div className="ambient ambient-one" /><div className="ambient ambient-two" />
+    <header className="topbar">
+      <a className="brand" href="#home" onClick={closeMenu}><span className="brand-pixel">P</span><span>pengu<span className="brand-dot">.</span>dev</span></a>
+      <button className="mobile-menu" aria-label="Toggle navigation" onClick={() => setMenuOpen(!menuOpen)}>{menuOpen ? <X /> : <Menu />}</button>
+      <nav className={menuOpen ? 'nav-links open' : 'nav-links'}>
+        {['Projects', 'About', 'Skills', 'Journey', 'Contact'].map(item => <a key={item} href={`#${item.toLowerCase()}`} onClick={closeMenu}>{item}</a>)}
+        <a className="nav-cta" href="https://github.com/PenguGH" target="_blank" rel="noreferrer">GitHub <ArrowUpRight size={14}/></a>
+      </nav>
+    </header>
+
+    <main>
+      <section className="hero section-wrap" id="home">
+        <div className="hero-copy">
+          <div className="eyebrow"><span className="status-dot" /> SOFTWARE DEVELOPER · CREATIVE BUILDER</div>
+          <h1>Building cool things,<br/><span>one commit</span> at a time.</h1>
+          <p className="hero-lede">Hey, I'm <strong>Carter</strong> — a Computer Science graduate who enjoys turning ideas into useful, thoughtful experiences across web, mobile, cloud, and games.</p>
+          <div className="hero-actions"><a className="button button-primary" href="#projects">Explore my work <ArrowDownRight size={17}/></a><a className="button button-quiet" href="https://github.com/PenguGH" target="_blank" rel="noreferrer"><Github size={17}/> GitHub</a></div>
+          <div className="hero-meta"><span><MapPin size={14}/> California, USA</span><span><GraduationCap size={15}/> B.S. Computer Science · 2025</span></div>
+        </div>
+        <div className="hero-art"><div className="orbit orbit-a"/><div className="orbit orbit-b"/><div className="hero-glow"/><img src="/pengu-mascot.png" alt="Pixel-art penguin developer mascot holding a laptop" className="mascot"/><div className="float-chip chip-code"><Code2 size={15}/> &lt; build /&gt;</div><div className="float-chip chip-coffee">☕ <span>debug fuel</span></div><div className="float-chip chip-pixel">✦ <span>curiosity.exe</span></div><div className="hero-art-caption">YOUR FRIENDLY NEIGHBORHOOD DEVELOPER</div></div>
+        <a href="#projects" className="scroll-cue"><span className="scroll-line"/> SCROLL TO EXPLORE <ArrowDown size={13}/></a>
+      </section>
+
+      <section className="section-wrap section-block" id="projects">
+        <div className="section-heading"><div><div className="eyebrow">01 / SELECTED BUILDS</div><h2>Things I've <span>made.</span></h2><p>A mix of shipped projects, team builds, and experiments. Each one taught me something new.</p></div><div className="section-count">{String(projects.length).padStart(2, '0')} <span>PROJECTS</span></div></div>
+        <div className="filter-row" role="group" aria-label="Filter projects">{filters.map(f => <button key={f} className={filter === f ? 'filter active' : 'filter'} onClick={() => setFilter(f)}>{f}</button>)}</div>
+        <div className="project-grid">{visibleProjects.map((project, i) => <article className={`project-card accent-${project.accent}`} key={project.title} style={{animationDelay: `${i * 55}ms`}}>
+          <div className="project-top"><div className="project-icon"><ProjectIcon type={project.icon}/></div><span className="project-year">{project.year} <span>·</span> {project.category}</span><button className="card-open" aria-label={`Open ${project.title} details`} onClick={() => setActive(project)}><ArrowUpRight size={17}/></button></div>
+          <h3>{project.title}</h3><p>{project.summary}</p><div className="project-role">{project.role}</div><div className="tag-list">{project.stack.map(s => <span className="tag" key={s}>{s}</span>)}</div><button className="text-link" onClick={() => setActive(project)}>Explore project <ArrowUpRight size={15}/></button>
+        </article>)}</div>
+      </section>
+
+      <section className="about-section" id="about"><div className="section-wrap about-grid"><div className="about-visual"><div className="about-terminal"><div className="terminal-bar"><span/><span/><span/><label>about-carter.ts</label></div><div className="terminal-code"><div><i>01</i> <b>const</b> developer = {'{'}</div><div><i>02</i> &nbsp;name: <em>'Carter'</em>,</div><div><i>03</i> &nbsp;degree: <em>'B.S. Computer Science'</em>,</div><div><i>04</i> &nbsp;gradYear: <strong>2025</strong>,</div><div><i>05</i> &nbsp;interests: [</div><div><i>06</i> &nbsp;&nbsp;<em>'Full-stack'</em>, <em>'Cloud'</em>,</div><div><i>07</i> &nbsp;&nbsp;<em>'Game development'</em></div><div><i>08</i> &nbsp;],</div><div><i>09</i> &nbsp;mindset: <em>'Always learning'</em></div><div><i>10</i> {'}'}</div><div className="terminal-cursor">▌</div></div></div><div className="about-sticker">🐧 <span>nice to meet you!</span></div></div>
+          <div className="about-copy"><div className="eyebrow">02 / A LITTLE ABOUT ME</div><h2>Curious by nature.<br/><span>Builder by habit.</span></h2><p>I'm a 2025 Computer Science graduate with a love for creating things — from full-stack applications and cloud-connected systems to mobile tools and little game worlds.</p><p>I enjoy the whole process: understanding a problem, shaping an experience, building it with a team, and polishing the details until it feels right. I'm currently focused on growing as a software developer and finding opportunities to contribute, learn, and ship meaningful work.</p><div className="about-facts"><div><strong>3.88</strong><span>GPA</span></div><div><strong>4+</strong><span>Areas explored</span></div><div><strong>∞</strong><span>Things to learn</span></div></div></div></div></section>
+
+      <section className="section-wrap section-block" id="skills"><div className="section-heading"><div><div className="eyebrow">03 / MY TOOLBOX</div><h2>Tools of the <span>trade.</span></h2><p>Technologies I've worked with across coursework, personal builds, and team projects.</p></div><div className="pixel-spark">✳</div></div><div className="skills-grid">{skillGroups.map(group => {const Icon = group.icon; return <div className="skill-card" key={group.title}><div className="skill-title"><span><Icon size={18}/></span><h3>{group.title}</h3></div><div className="skill-chips">{group.skills.map(skill => <span key={skill}>{skill}</span>)}</div></div>})}</div><p className="skills-note"><Snowflake size={14}/> Skill tags represent hands-on exposure, not proficiency scores.</p></section>
+
+      <section className="journey-section" id="journey"><div className="section-wrap section-block"><div className="section-heading"><div><div className="eyebrow">04 / THE JOURNEY SO FAR</div><h2>Learning by <span>doing.</span></h2><p>A few milestones that shaped the way I build and collaborate.</p></div></div><div className="timeline"><div className="timeline-item"><div className="timeline-marker"><GraduationCap size={17}/></div><div className="timeline-date">2021 — 2025</div><div className="timeline-content"><h3>B.S. in Computer Science</h3><p>Completed a Computer Science degree with a 3.88 GPA, building foundations in software engineering, algorithms, data structures, cloud computing, and systems.</p><span className="timeline-label">EDUCATION</span></div></div><div className="timeline-item"><div className="timeline-marker"><BriefcaseBusiness size={17}/></div><div className="timeline-date">2024 — 2026</div><div className="timeline-content"><h3>Project teams & hackathons</h3><p>Contributed to collaborative software projects spanning web, mobile, cloud, and game development. Took on project coordination and UI/UX responsibilities alongside development teams.</p><span className="timeline-label">COLLABORATION</span></div></div><div className="timeline-item"><div className="timeline-marker"><Sparkles size={17}/></div><div className="timeline-date">ALWAYS ONGOING</div><div className="timeline-content"><h3>Building, experimenting, improving</h3><p>Exploring full-stack engineering, cloud technologies, creative coding, and indie game development — one project at a time.</p><span className="timeline-label">PERSONAL GROWTH</span></div></div></div></div></section>
+
+      <section className="contact-section" id="contact"><div className="section-wrap contact-card"><div className="contact-stars">✦　·　✧　·　✦</div><div className="eyebrow">05 / YOUR MOVE</div><h2>Have a cool idea?<br/><span>Let's build it.</span></h2><p>I'm always happy to connect with fellow builders, talk about projects, or explore opportunities to work together.</p><div className="contact-actions"><a className="button button-primary" href="https://github.com/PenguGH" target="_blank" rel="noreferrer"><Github size={17}/> Find me on GitHub <ArrowUpRight size={15}/></a><a className="button button-quiet" href="#home"><ArrowDown size={16} className="upside-down"/> Back to top</a></div><div className="contact-mascot">🐧</div></div></section>
+    </main>
+    <footer className="footer"><a className="brand" href="#home"><span className="brand-pixel">P</span><span>pengu<span className="brand-dot">.</span>dev</span></a><span>Designed & built with curiosity <Heart size={12} className="heart"/> · © {new Date().getFullYear()} Carter</span><a href="https://github.com/PenguGH" target="_blank" rel="noreferrer">GITHUB <ArrowUpRight size={12}/></a></footer>
+
+    {active && <div className="modal-backdrop" role="presentation" onMouseDown={e => { if (e.target === e.currentTarget) setActive(null) }}><div className="project-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title"><button className="modal-close" onClick={() => setActive(null)} aria-label="Close details"><X size={19}/></button><div className="eyebrow">PROJECT CASE FILE / {active.year}</div><div className="modal-title-row"><div className={`project-icon accent-${active.accent}`}><ProjectIcon type={active.icon}/></div><div><h2 id="modal-title">{active.title}</h2><p>{active.role}</p></div></div><p className="modal-summary">{active.summary}</p><h4>What I contributed</h4><ul>{active.details.map(d => <li key={d}>{d}</li>)}</ul><div className="tag-list">{active.stack.map(s => <span className="tag" key={s}>{s}</span>)}</div><div className="modal-links">{active.github && <a className="button button-quiet" href={active.github} target="_blank" rel="noreferrer"><Github size={16}/> Source code <ExternalLink size={14}/></a>}{active.demo && <a className="button button-primary" href={active.demo} target="_blank" rel="noreferrer">Live demo <ExternalLink size={14}/></a>}</div></div></div>}
+  </div>
+}
