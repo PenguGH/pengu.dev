@@ -29,8 +29,3 @@ npm run preview
 ## Deploy
 
 Import this folder into Vercel as a Vite project. Build command: `npm run build`. Output directory: `dist`.
-
-
-Here's a link to my new website https://pengudev.netlify.app/
-
-Here's a link to my old website: https://pengugh.github.io/personal-website/
