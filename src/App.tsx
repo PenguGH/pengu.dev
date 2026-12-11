@@ -1,5 +1,5 @@
-import { useMemo, useState } from 'react'
-import { ArrowDown, ArrowDownRight, ArrowUpRight, Github, Linkedin, Mail, Menu, X, Code2, Gamepad2, Cloud, Layers3, Sparkles, ExternalLink, Snowflake, Terminal, BriefcaseBusiness, GraduationCap, Heart, MapPin } from 'lucide-react'
+import { useMemo, useState, useEffect } from 'react'
+import { ArrowDown, ArrowDownRight, ArrowUpRight, Github, Linkedin, Mail, Menu, X, Code2, Gamepad2, Cloud, Layers3, Sparkles, ExternalLink, Snowflake, Terminal, BriefcaseBusiness, GraduationCap, Heart, MapPin, Sun, Moon } from 'lucide-react'
 
 type Project = { title: string; category: string; year: string; summary: string; role: string; stack: string[]; details: string[]; github?: string; demo?: string; accent: string; icon: string; coverImage: string; gallery?: string[] }
 
@@ -50,10 +50,17 @@ export default function App() {
   const [filter, setFilter] = useState('All')
   const [active, setActive] = useState<Project | null>(null)
   const [menuOpen, setMenuOpen] = useState(false)
+  const [theme, setTheme] = useState<'dark' | 'light'>(() => {
+    try { return localStorage.getItem('pengu-theme') === 'light' ? 'light' : 'dark' }
+    catch { return 'dark' }
+  })
+  useEffect(() => {
+    try { localStorage.setItem('pengu-theme', theme) } catch { /* Storage may be unavailable; theme still works for this visit. */ }
+  }, [theme])
   const visibleProjects = useMemo(() => filter === 'All' ? projects : projects.filter(p => p.category === filter), [filter])
   const closeMenu = () => setMenuOpen(false)
 
-  return <div className="site-shell">
+  return <div className="site-shell" data-theme={theme}>
     <div className="ambient ambient-one" /><div className="ambient ambient-two" />
     <header className="topbar">
       <a className="brand" href="#home" onClick={closeMenu}><span className="brand-pixel">P</span><span>pengu<span className="brand-dot">.</span>dev</span></a>
@@ -61,6 +68,7 @@ export default function App() {
       <nav className={menuOpen ? 'nav-links open' : 'nav-links'}>
         {['Projects', 'About', 'Skills', 'Journey', 'Contact'].map(item => <a key={item} href={`#${item.toLowerCase()}`} onClick={closeMenu}>{item}</a>)}
         <a href={LINKEDIN_URL} target="_blank" rel="noreferrer">LinkedIn</a><a className="nav-cta" href="https://github.com/PenguGH" target="_blank" rel="noreferrer">GitHub <ArrowUpRight size={14}/></a>
+        <button className="theme-toggle" type="button" onClick={() => setTheme(current => current === 'dark' ? 'light' : 'dark')} aria-label={`Switch to ${theme === 'dark' ? 'light' : 'dark'} mode`} aria-pressed={theme === 'light'} title={`Switch to ${theme === 'dark' ? 'light' : 'dark'} mode`}>{theme === 'dark' ? <Sun size={16}/> : <Moon size={16}/>}<span>{theme === 'dark' ? 'Light' : 'Dark'} mode</span></button>
       </nav>
     </header>
 
