@@ -346,11 +346,13 @@ export default function App() {
           {menuOpen ? <X /> : <Menu />}
         </button>
         <nav className={menuOpen ? "nav-links open" : "nav-links"}>
-          {["Projects", "Resume", "About", "Skills", "Journey", "Contact"].map((item) => (
-            <a key={item} href={`#${item.toLowerCase()}`} onClick={closeMenu}>
-              {item}
-            </a>
-          ))}
+          {["Projects", "Resume", "About", "Skills", "Journey", "Contact"].map(
+            (item) => (
+              <a key={item} href={`#${item.toLowerCase()}`} onClick={closeMenu}>
+                {item}
+              </a>
+            ),
+          )}
           <a href={LINKEDIN_URL} target="_blank" rel="noreferrer">
             LinkedIn
           </a>
@@ -526,7 +528,38 @@ export default function App() {
             ))}
           </div>
         </section>
-        
+
+        <section className="section-wrap section-block" id="resume">
+          <div className="section-heading">
+            <div>
+              <div className="eyebrow">02 / MY RESUME</div>
+              <h2>
+                My professional <span>journey.</span>
+              </h2>
+              <p>Interested in working together? Take a look at my resume.</p>
+            </div>
+          </div>
+
+          <div className="hero-actions">
+            <a
+              className="button button-primary"
+              href="/resume.pdf"
+              target="_blank"
+              rel="noreferrer"
+            >
+              View Resume <ExternalLink size={16} />
+            </a>
+
+            <a
+              className="button button-quiet"
+              href="/resume.pdf"
+              download="Carter-Phung-Resume.pdf"
+            >
+              Download PDF <ArrowDown size={16} />
+            </a>
+          </div>
+        </section>
+
         <section className="about-section" id="about">
           <div className="section-wrap about-grid">
             <div className="about-visual">
