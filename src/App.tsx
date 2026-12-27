@@ -346,7 +346,7 @@ export default function App() {
           {menuOpen ? <X /> : <Menu />}
         </button>
         <nav className={menuOpen ? "nav-links open" : "nav-links"}>
-          {["Projects", "About", "Skills", "Journey", "Contact"].map((item) => (
+          {["Projects", "Resume", "About", "Skills", "Journey", "Contact"].map((item) => (
             <a key={item} href={`#${item.toLowerCase()}`} onClick={closeMenu}>
               {item}
             </a>
@@ -526,7 +526,7 @@ export default function App() {
             ))}
           </div>
         </section>
-
+        
         <section className="about-section" id="about">
           <div className="section-wrap about-grid">
             <div className="about-visual">
