@@ -543,7 +543,8 @@ export default function App() {
           <div className="hero-actions">
             <a
               className="button button-primary"
-              href="/resume.pdf"
+              href="/Carter_Phung_Resume_V9.pdf"
+              // href="/resume.pdf"
               target="_blank"
               rel="noreferrer"
             >
@@ -552,7 +553,8 @@ export default function App() {
 
             <a
               className="button button-quiet"
-              href="/resume.pdf"
+              href="/Carter_Phung_Resume_V9.pdf"
+              // href="/resume.pdf"
               download="Carter-Phung-Resume.pdf"
             >
               Download PDF <ArrowDown size={16} />
