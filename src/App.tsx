@@ -881,7 +881,8 @@ export default function App() {
         {/* Easter egg: old portfolio */}
         <div className="footer-easter-egg">
           <a
-            href="https://YOUR-OLD-PORTFOLIO-URL"
+            // href="https://YOUR-OLD-PORTFOLIO-URL"
+            href="https://pengugh.github.io/personal-website/"
             target="_blank"
             rel="noreferrer"
           >
