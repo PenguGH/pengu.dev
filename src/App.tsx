@@ -149,8 +149,8 @@ const projects: Project[] = [
     icon: "layers",
     coverImage: "/projects/artistic-alley/cover.jpg",
     gallery: [
-      "/projects/artistic-alley/screenshot-1.png",
-      "/projects/artistic-alley/screenshot-2.png",
+      "/projects/artistic-alley/screenshot-1.jpg",
+      "/projects/artistic-alley/screenshot-2.jpg",
     ],
   },
   {
@@ -170,7 +170,7 @@ const projects: Project[] = [
     accent: "blue",
     icon: "cloud",
     coverImage: "/projects/boardgametracker/cover.jpg",
-    gallery: ["/projects/boardgametracker/screenshot-1.png"],
+    gallery: ["/projects/boardgametracker/screenshot-1.jpg"],
   },
   {
     title: "CoreSelect",
@@ -248,7 +248,6 @@ const skillGroups = [
 
 const filters = ["All", "Web", "Mobile", "Game Dev", "Cloud", "Hackathon"];
 
-// Public contact links
 const LINKEDIN_URL = "https://www.linkedin.com/in/carterphung/";
 const CONTACT_EMAIL = "carterphunginfo@gmail.com";
 const EMAIL_HREF = `mailto:${CONTACT_EMAIL}`;
@@ -270,6 +269,7 @@ function ProjectCover({
   variant?: "card" | "modal";
 }) {
   const [failed, setFailed] = useState(false);
+
   return (
     <div
       className={`project-cover project-cover-${variant} accent-${project.accent}`}
@@ -282,6 +282,7 @@ function ProjectCover({
           onError={() => setFailed(true)}
         />
       )}
+
       {failed && (
         <div className="project-cover-placeholder">
           <div className="project-cover-pixel">🐧</div>
@@ -292,6 +293,7 @@ function ProjectCover({
           </small>
         </div>
       )}
+
       <div className="project-cover-shade" />
       <span className="project-cover-label">
         {project.category} · {project.year}
@@ -304,6 +306,7 @@ export default function App() {
   const [filter, setFilter] = useState("All");
   const [active, setActive] = useState<Project | null>(null);
   const [menuOpen, setMenuOpen] = useState(false);
+
   const [theme, setTheme] = useState<"dark" | "light">(() => {
     try {
       return localStorage.getItem("pengu-theme") === "light" ? "light" : "dark";
@@ -311,6 +314,7 @@ export default function App() {
       return "dark";
     }
   });
+
   useEffect(() => {
     try {
       localStorage.setItem("pengu-theme", theme);
@@ -318,6 +322,7 @@ export default function App() {
       /* Storage may be unavailable; theme still works for this visit. */
     }
   }, [theme]);
+
   const visibleProjects = useMemo(
     () =>
       filter === "All"
@@ -325,12 +330,14 @@ export default function App() {
         : projects.filter((p) => p.category === filter),
     [filter],
   );
+
   const closeMenu = () => setMenuOpen(false);
 
   return (
     <div className="site-shell" data-theme={theme}>
       <div className="ambient ambient-one" />
       <div className="ambient ambient-two" />
+
       <header className="topbar">
         <a className="brand" href="#home" onClick={closeMenu}>
           <span className="brand-pixel">P</span>
@@ -338,6 +345,7 @@ export default function App() {
             pengu<span className="brand-dot">.</span>dev
           </span>
         </a>
+
         <button
           className="mobile-menu"
           aria-label="Toggle navigation"
@@ -345,6 +353,7 @@ export default function App() {
         >
           {menuOpen ? <X /> : <Menu />}
         </button>
+
         <nav className={menuOpen ? "nav-links open" : "nav-links"}>
           {["Projects", "Resume", "About", "Skills", "Journey", "Contact"].map(
             (item) => (
@@ -353,9 +362,11 @@ export default function App() {
               </a>
             ),
           )}
+
           <a href={LINKEDIN_URL} target="_blank" rel="noreferrer">
             LinkedIn
           </a>
+
           <a
             className="nav-cta"
             href="https://github.com/PenguGH"
@@ -364,6 +375,7 @@ export default function App() {
           >
             GitHub <ArrowUpRight size={14} />
           </a>
+
           <button
             className="theme-toggle"
             type="button"
@@ -387,20 +399,24 @@ export default function App() {
               <span className="status-dot" /> SOFTWARE DEVELOPER · CREATIVE
               BUILDER
             </div>
+
             <h1>
               Building cool things,
               <br />
               <span>one commit</span> at a time.
             </h1>
+
             <p className="hero-lede">
               Hey, I'm <strong>Carter</strong> — a Computer Science graduate who
               enjoys turning ideas into useful, thoughtful experiences across
               web, mobile, cloud, and games.
             </p>
+
             <div className="hero-actions">
               <a className="button button-primary" href="#projects">
                 Explore my work <ArrowDownRight size={17} />
               </a>
+
               <a
                 className="button button-quiet"
                 href={LINKEDIN_URL}
@@ -409,10 +425,12 @@ export default function App() {
               >
                 <Linkedin size={17} /> LinkedIn
               </a>
+
               <a className="button button-quiet" href={EMAIL_HREF}>
                 <Mail size={17} /> Email me
               </a>
             </div>
+
             <div className="hero-meta">
               <span>
                 <MapPin size={14} /> California, USA
@@ -422,28 +440,35 @@ export default function App() {
               </span>
             </div>
           </div>
+
           <div className="hero-art">
             <div className="orbit orbit-a" />
             <div className="orbit orbit-b" />
             <div className="hero-glow" />
+
             <img
               src="/pengu-mascot.png"
               alt="Pixel-art penguin developer mascot holding a laptop"
               className="mascot"
             />
+
             <div className="float-chip chip-code">
               <Code2 size={15} /> &lt; build /&gt;
             </div>
+
             <div className="float-chip chip-coffee">
               ☕ <span>debug fuel</span>
             </div>
+
             <div className="float-chip chip-pixel">
               ✦ <span>curiosity.exe</span>
             </div>
+
             <div className="hero-art-caption">
               YOUR FRIENDLY NEIGHBORHOOD DEVELOPER
             </div>
           </div>
+
           <a href="#projects" className="scroll-cue">
             <span className="scroll-line" /> SCROLL TO EXPLORE{" "}
             <ArrowDown size={13} />
@@ -462,10 +487,12 @@ export default function App() {
                 one taught me something new.
               </p>
             </div>
+
             <div className="section-count">
               {String(projects.length).padStart(2, "0")} <span>PROJECTS</span>
             </div>
           </div>
+
           <div className="filter-row" role="group" aria-label="Filter projects">
             {filters.map((f) => (
               <button
@@ -477,6 +504,7 @@ export default function App() {
               </button>
             ))}
           </div>
+
           <div className="project-grid">
             {visibleProjects.map((project, i) => (
               <article
@@ -491,14 +519,17 @@ export default function App() {
                 >
                   <ProjectCover project={project} />
                 </button>
+
                 <div className="project-card-body">
                   <div className="project-top">
                     <div className="project-icon">
                       <ProjectIcon type={project.icon} />
                     </div>
+
                     <span className="project-year">
                       {project.year} <span>·</span> {project.category}
                     </span>
+
                     <button
                       className="card-open"
                       aria-label={`Open ${project.title} details`}
@@ -507,9 +538,11 @@ export default function App() {
                       <ArrowUpRight size={17} />
                     </button>
                   </div>
+
                   <h3>{project.title}</h3>
                   <p>{project.summary}</p>
                   <div className="project-role">{project.role}</div>
+
                   <div className="tag-list">
                     {project.stack.map((s) => (
                       <span className="tag" key={s}>
@@ -517,6 +550,7 @@ export default function App() {
                       </span>
                     ))}
                   </div>
+
                   <button
                     className="text-link"
                     onClick={() => setActive(project)}
@@ -544,7 +578,6 @@ export default function App() {
             <a
               className="button button-primary"
               href="/Carter_Phung_Resume_V9.pdf"
-              // href="/resume.pdf"
               target="_blank"
               rel="noreferrer"
             >
@@ -554,7 +587,6 @@ export default function App() {
             <a
               className="button button-quiet"
               href="/Carter_Phung_Resume_V9.pdf"
-              // href="/resume.pdf"
               download="Carter-Phung-Resume.pdf"
             >
               Download PDF <ArrowDown size={16} />
@@ -572,6 +604,7 @@ export default function App() {
                   <span />
                   <label>about-carter.ts</label>
                 </div>
+
                 <div className="terminal-code">
                   <div>
                     <i>01</i> <b>const</b> developer = {"{"}
@@ -607,10 +640,12 @@ export default function App() {
                   <div className="terminal-cursor">▌</div>
                 </div>
               </div>
+
               <div className="about-sticker">
                 🐧 <span>nice to meet you!</span>
               </div>
             </div>
+
             <div className="about-copy">
               <div className="eyebrow">02 / A LITTLE ABOUT ME</div>
               <h2>
@@ -618,11 +653,13 @@ export default function App() {
                 <br />
                 <span>Builder by habit.</span>
               </h2>
+
               <p>
                 I'm a 2025 Computer Science graduate with a love for creating
                 things — from full-stack applications and cloud-connected
                 systems to mobile tools and little game worlds.
               </p>
+
               <p>
                 I enjoy the whole process: understanding a problem, shaping an
                 experience, building it with a team, and polishing the details
@@ -630,6 +667,7 @@ export default function App() {
                 software developer and finding opportunities to contribute,
                 learn, and ship meaningful work.
               </p>
+
               <div className="about-facts">
                 <div>
                   <strong>3.88</strong>
@@ -662,9 +700,11 @@ export default function App() {
             </div>
             <div className="pixel-spark">✳</div>
           </div>
+
           <div className="skills-grid">
             {skillGroups.map((group) => {
               const Icon = group.icon;
+
               return (
                 <div className="skill-card" key={group.title}>
                   <div className="skill-title">
@@ -673,6 +713,7 @@ export default function App() {
                     </span>
                     <h3>{group.title}</h3>
                   </div>
+
                   <div className="skill-chips">
                     {group.skills.map((skill) => (
                       <span key={skill}>{skill}</span>
@@ -682,6 +723,7 @@ export default function App() {
               );
             })}
           </div>
+
           <p className="skills-note">
             <Snowflake size={14} /> Skill tags represent hands-on exposure, not
             proficiency scores.
@@ -701,6 +743,7 @@ export default function App() {
                 </p>
               </div>
             </div>
+
             <div className="timeline">
               <div className="timeline-item">
                 <div className="timeline-marker">
@@ -717,6 +760,7 @@ export default function App() {
                   <span className="timeline-label">EDUCATION</span>
                 </div>
               </div>
+
               <div className="timeline-item">
                 <div className="timeline-marker">
                   <BriefcaseBusiness size={17} />
@@ -733,6 +777,7 @@ export default function App() {
                   <span className="timeline-label">COLLABORATION</span>
                 </div>
               </div>
+
               <div className="timeline-item">
                 <div className="timeline-marker">
                   <Sparkles size={17} />
@@ -765,10 +810,12 @@ export default function App() {
               I'm always happy to connect with fellow builders, talk about
               projects, or explore opportunities to work together.
             </p>
+
             <div className="contact-actions">
               <a className="button button-primary" href={EMAIL_HREF}>
                 <Mail size={17} /> Email me <ArrowUpRight size={15} />
               </a>
+
               <a
                 className="button button-quiet"
                 href={LINKEDIN_URL}
@@ -778,6 +825,7 @@ export default function App() {
                 <Linkedin size={17} /> Connect on LinkedIn{" "}
                 <ArrowUpRight size={15} />
               </a>
+
               <a
                 className="button button-quiet"
                 href="https://github.com/PenguGH"
@@ -787,10 +835,12 @@ export default function App() {
                 <Github size={17} /> GitHub <ArrowUpRight size={15} />
               </a>
             </div>
+
             <div className="contact-mascot">🐧</div>
           </div>
         </section>
       </main>
+
       <footer className="footer">
         <a className="brand" href="#home">
           <span className="brand-pixel">P</span>
@@ -798,10 +848,12 @@ export default function App() {
             pengu<span className="brand-dot">.</span>dev
           </span>
         </a>
+
         <span>
           Designed & built with curiosity <Heart size={12} className="heart" />{" "}
           · © {new Date().getFullYear()} Carter
         </span>
+
         <div className="footer-socials">
           <a
             href={LINKEDIN_URL}
@@ -811,11 +863,29 @@ export default function App() {
           >
             LINKEDIN <ArrowUpRight size={12} />
           </a>
+
           <a href={EMAIL_HREF} aria-label="Email Carter">
             EMAIL <ArrowUpRight size={12} />
           </a>
-          <a href="https://github.com/PenguGH" target="_blank" rel="noreferrer">
+
+          <a
+            href="https://github.com/PenguGH"
+            target="_blank"
+            rel="noreferrer"
+            aria-label="GitHub"
+          >
             GITHUB <ArrowUpRight size={12} />
+          </a>
+        </div>
+
+        {/* Easter egg: old portfolio */}
+        <div className="footer-easter-egg">
+          <a
+            href="https://YOUR-OLD-PORTFOLIO-URL"
+            target="_blank"
+            rel="noreferrer"
+          >
+            psst... my old portfolio is still around 👀
           </a>
         </div>
       </footer>
@@ -841,24 +911,30 @@ export default function App() {
             >
               <X size={19} />
             </button>
+
             <div className="eyebrow">PROJECT CASE FILE / {active.year}</div>
             <ProjectCover project={active} variant="modal" />
+
             <div className="modal-title-row">
               <div className={`project-icon accent-${active.accent}`}>
                 <ProjectIcon type={active.icon} />
               </div>
+
               <div>
                 <h2 id="modal-title">{active.title}</h2>
                 <p>{active.role}</p>
               </div>
             </div>
+
             <p className="modal-summary">{active.summary}</p>
             <h4>What I contributed</h4>
+
             <ul>
               {active.details.map((d) => (
                 <li key={d}>{d}</li>
               ))}
             </ul>
+
             <div className="tag-list">
               {active.stack.map((s) => (
                 <span className="tag" key={s}>
@@ -866,9 +942,11 @@ export default function App() {
                 </span>
               ))}
             </div>
+
             {active.gallery && active.gallery.length > 0 && (
               <div className="project-gallery">
                 <h4>More screenshots</h4>
+
                 <div className="project-gallery-grid">
                   {active.gallery.map((src, index) => (
                     <figure key={src}>
@@ -889,6 +967,7 @@ export default function App() {
                 </div>
               </div>
             )}
+
             <div className="modal-links">
               {active.github && (
                 <a
@@ -900,6 +979,7 @@ export default function App() {
                   <Github size={16} /> Source code <ExternalLink size={14} />
                 </a>
               )}
+
               {active.demo && (
                 <a
                   className="button button-primary"
